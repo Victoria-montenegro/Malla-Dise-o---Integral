@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Malla Curricular Diseño Integral</title>
+<style>
+:root{
+  --rosa:#f6c1d1;
+  --lila:#d8c7ff;
+  --fondo:#faf7fc;
+  --aprobada:#b7e4c7;
+  --bloqueada:#e0e0e0;
+}
+body{
+  font-family:'Segoe UI',sans-serif;
+  background:var(--fondo);
+  margin:0;
+  padding:20px;
+}
+h1{text-align:center;color:#5a4b81;}
+.malla{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:16px;
+}
+.anio{
+  background:white;
+  border-radius:12px;
+  padding:10px;
+  box-shadow:0 4px 8px rgba(0,0,0,.05);
+}
+.anio h2{text-align:center;color:#6b5ca5;}
+.semestre{margin-bottom:10px;}
+.semestre h3{
+  background:var(--lila);
+  border-radius:8px;
+  padding:4px;
+  font-size:14px;
+  text-align:center;
+}
+.materia{
+  background:var(--rosa);
+  margin:6px 0;
+  padding:6px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:13px;
+}
+.materia.aprobada{background:var(--aprobada);}
+.materia.bloqueada{
+  background:var(--bloqueada);
+  cursor:not-allowed;
+  position:relative;
+}
+.materia.bloqueada:hover::after{
+  content:attr(data-tooltip);
+  position:absolute;
+  background:#555;
+  color:white;
+  padding:4px 6px;
+  border-radius:6px;
+  font-size:11px;
+  top:100%;left:0;
+  white-space:nowrap;
+}
+</style>
+</head>
+<body>
+<h1>Malla Curricular – Diseño Integral</h1>
+<div class="malla" id="malla"></div>
+<script>
+const materias=[
+  {id:'comp1',nombre:'Composición I',anio:1,sem:'I',req:[]},
+  {id:'plas1',nombre:'Plástica I',anio:1,sem:'I',req:[]},
+  {id:'teo1',nombre:'Teoría e His. del Arte y Arq. I',anio:1,sem:'I',req:[]},
+  {id:'mat1',nombre:'Materiales Aplicados I',anio:1,sem:'I',req:[]},
+  {id:'terr1',nombre:'Teoría del Territorio I',anio:1,sem:'I',req:[]},
+  {id:'calc',nombre:'Cálculo',anio:1,sem:'I',req:[]},
+  {id:'rep',nombre:'Sistema de Representación',anio:1,sem:'I',req:[]},
+
+  {id:'comp2',nombre:'Composición II',anio:1,sem:'II',req:['comp1']},
+  {id:'plas2',nombre:'Plástica II',anio:1,sem:'II',req:['pl
